@@ -6,6 +6,7 @@ Here is a link to the Wazuh documentation used for the creation of this lab:
 
 [Wazuh Server - Installation Documentation](https://documentation.wazuh.com/current/installation-guide/wazuh-server/index.html)
 
+The Wazuh Server in this example will be installed on a Raspberry Pi which will be configured as an Ubuntu Server. 
 
 ## Initial Raspberry Pi Setup
  I installed Wazuh on a Raspberry Pi 4. In order to setup the raspberry pi you need to use the Pi Imager available here:
