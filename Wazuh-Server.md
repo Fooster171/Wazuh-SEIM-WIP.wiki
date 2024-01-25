@@ -38,3 +38,88 @@ Install updates:
 > java -version
 
  Wazuh All-in-one installation guide available below. In order to begin using these steps you need to login as root. On a fresh server, the root account is locked until you setup a password with "sudo passwd root".
+
+## Install Elastisearch
+ Login to the ubuntu server as root to begin the installation:
+
+> Su root
+
+Execute the following commands as root to create an Elastic Stack Repository:
+
+> curl -s https://artifacts.elastic.co/GPG-KEY-elasticsearch | gpg --no-default-keyring --keyring gnupg-ring:/usr/share/keyrings/elasticsearch.gpg --import && chmod 644 /usr/share/keyrings/elasticsearch.gpg
+
+> echo "deb [signed-by=/usr/share/keyrings/elasticsearch.gpg] https://artifacts.elastic.co/packages/7.x/apt stable main" | tee /etc/apt/sources.list.d/elastic-7.x.list
+
+> apt-get update
+
+Install Elasticsearch & config:
+
+> apt-get install elasticsearch=7.17.13
+
+Now download the Elasticsearch.yml file as follows:
+
+> curl -so /etc/elasticsearch/elasticsearch.yml https://packages.wazuh.com/4.5/tpl/elastic-basic/elasticsearch_all_in_one.yml
+
+ Next we need to create and deploy certificates so we can communicate with the elasticsearch node through SSL:
+
+> curl -so /usr/share/elasticsearch/instances.yml https://packages.wazuh.com/4.5/tpl/elastic-basic/instances_aio.yml
+
+This will provide a folder with a certutil that is used to create the certificates:
+
+> /usr/share/elasticsearch/bin/elasticsearch-certutil cert ca --pem --in instances.yml --keep-ca-key --out ~/certs.zip
+
+Unzip certs.zip:
+
+> unzip ~/certs.zip -d ~/certs
+
+Next, we need to create a directory for the CA, certificate and key:
+
+> mkdir /etc/elasticsearch/certs/ca -p
+
+> cp -R ~/certs/ca/ ~/certs/elasticsearch/* /etc/elasticsearch/certs/
+
+> chown -R elasticsearch: /etc/elasticsearch/certs
+
+> chmod -R 500 /etc/elasticsearch/certs
+
+> chmod 400 /etc/elasticsearch/certs/ca/ca.* /etc/elasticsearch/certs/elasticsearch.*
+
+> rm -rf ~/certs/ ~/certs.zip
+
+Now, enable and start elasticsearch:
+
+> systemctl daemon-reload
+
+> systemctl enable elasticsearch
+
+> systemctl start elasticsearch
+
+Next, auto-generate the passwords for Elastic Stack roles and users.
+
+> /usr/share/elasticsearch/bin/elasticsearch-setup-passwords auto
+
+ Save these to a notepad, they will be used later. The output will look something like this:
+
+```
+Changed password for user apm_system
+PASSWORD apm_system = pSQU9YV7EoEKwwTnCMwz
+Changed password for user kibana_system
+PASSWORD kibana_system = tdnywgJzlXbkLj6QAUJU
+Changed password for user kibana
+PASSWORD kibana = tdnywgJzlXbkLj6QAUJU
+Changed password for user logstash_system
+PASSWORD logstash_system = HkjNLVASaWhMudJlMlPQ
+Changed password for user beats_system
+PASSWORD beats_system = CHKJZeCIGUE7Tqa4zdPt
+Changed password for user remote_monitoring_user
+PASSWORD remote_monitoring_user = hfrLZ76FiRC8bAxxXNsl
+Changed password for user elastic
+PASSWORD elastic = dUHraQfJS04dEJU7wRG9
+```
+
+
+ To make sure this was done correct, you can test the credentials for the elastic user:
+
+> curl -XGET [[https://localhost:9200](https://localhost:9200)](https://localhost:9200](https:/localhost:9200)) -u elastic:<elastic_password> -k
+
+> curl -XGET [[https://localhost:9200](https://localhost:9200)](https://localhost:9200](https:/localhost:9200)) -u elastic:dUHraQfJS04dEJU7wRG9 -k
