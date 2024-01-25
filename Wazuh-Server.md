@@ -328,15 +328,15 @@ After you finish setup, I'd recommend adding a user account for easier access. F
 
 If you select the Elastic logo in the top left of the screen and scroll down you should see a link for "Stack Management":
 
-INSERT THE IMAGE
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/WazuhServerAddUser1.png)
 
 Scroll down on the left sidebar and select "Users"
 
-INSERT THE IMAGE
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/WazuhServerAddUser2.png)
 
 Select "Create a User" in the top right of the screen.
 
-INSERT THE IMAGE
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/WazuhServerAddUser3.png)
 
 This will allow you to create your own login so you don't have to remember that long randomized Elastic user password.
 
