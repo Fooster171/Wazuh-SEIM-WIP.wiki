@@ -309,3 +309,36 @@ Next you can test access through a web interface:
 	
 The Wazuh server IP will be the same as the IP address of your Ubuntu server.
 
+## Disable Repositories
+
+The last step for the installation process is to disable a few repositories. This is to ensure nothing is update unintentially that might break stuff:
+
+> sed -i "s/^deb/#deb/" /etc/apt/sources.list.d/wazuh.list
+
+> sed -i "s/^deb/#deb/" /etc/apt/sources.list.d/elastic-7.x.list
+
+> apt-get update
+
+
+## Add a user account
+After you finish setup, I'd recommend adding a user account for easier access. From a web browser, access the Wazuh installation from IP address of the server. 
+> URL: https://<wazuh_server_ip>
+	user: elastic
+	password: <PASSWORD_elastic>
+
+If you select the Elastic logo in the top left of the screen and scroll down you should see a link for "Stack Management":
+
+INSERT THE IMAGE
+
+Scroll down on the left sidebar and select "Users"
+
+INSERT THE IMAGE
+
+Select "Create a User" in the top right of the screen.
+
+INSERT THE IMAGE
+
+This will allow you to create your own login so you don't have to remember that long randomized Elastic user password.
+
+
+
