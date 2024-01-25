@@ -27,34 +27,44 @@ Adapter 1 will be set to NAT to provide access to the internet for the lab. Adap
 ## Pfsense Firewall Setup
 
 Select the "Start" option within virtualbox to launch the VM for the first time.
-INSERT IMAGE
+
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/PFsense/PFsenseSetup1.png)
 
 It may take a minute to load, but you'll be prompted with this screen where you need to hit accept:
-INSERT IMAGE
+
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/PFsense/PFsenseSetup2.png)
 
 Then select "install pfsense"
-INSERT IMAGE
+
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/PFsense/PFsenseSetup3.png)
 
 The choose "Auto (ZFS)"
-INSERT IMAGE
+
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/PFsense/PFsenseSetup4.png)
 
 Hit "Enter" again to proceed with installation:
-INSERT IMAGE
+
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/PFsense/PFsenseSetup5.png)
 
 Use "Stripe - No redundancy" since we are on a single disk and have nothing to mirror with:
-INSERT IMAGE
+
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/PFsense/PFsenseSetup6.png)
 
 Use the space bar to enable xbox harddisk and hit enter:
-INSERT IMAGE
+
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/PFsense/PFsenseSetup7.png)
 
 Select "Yes" and then wait a couple minutes while it installs:
-INSERT IMAGE
+
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/PFsense/PFsenseSetup8.png)
 
 When the installation is finished, you'll be prompted with a question on whether or not to reboot. Before  you reboot, you need to unmount the ISO image to prevent an installation loop. Go to Devices -> Optical Drives and select the pfsense ISO file from the menu. You'll be given a window with a button to "Force unmount". After unmounting the ISO, Go ahead and reboot.
-INSERT IMAGE
+
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/PFsense/PFsenseSetup9.png)
 
 Pfsense should now boot up for the first time showing the screen below. For me, I first encountered a score of "pager read" errors when attempting to reboot. This was solved by simply shutting down the VM and starting it back up again:
-INSERT IMAGE
+
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/PFsense/PFsenseSetup10.png)
 
 As you can see in the screenshot above. DHCP is enabled by default with a LAN IP address of 192.168.1.1. In order to make any additional configuration changes you'll need to login to the firewall through an additional VM on the same subnet. In a different section we setup a Windows 10 user machine. Go and perform the initial setup of that VM for this next section.
 
@@ -66,8 +76,8 @@ Password: pfsense
 
 Next you need to complete the initial setup. Hit next.
 
-INSERT IMAGE
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/PFsense/PFsenseSetup11.png)
 
 You can change any settings, but for simplicities sake I kept everything default and we can change anything later. After going through the initial setup, you'll be met with a screen saying to wait while pfsense is rebooting. You'll see the page below once this is complete:
 
-INSERT IMAGE
+![](https://github.com/Fooster171/Wazuh-SEIM-WIP/blob/main/Images/PFsense/PFsenseSetup12.png)
