@@ -261,3 +261,51 @@ Sample output:
 ```
 elasticsearch: https://127.0.0.1:9200...  parse url... OK  connection...    parse host... OK    dns lookup... OK    addresses: 127.0.0.1    dial up... OK  TLS...    security: server's certificate chain verification is enabled    handshake... OK    TLS version: TLSv1.3    dial up... OK  talk to server... OK  version: 7.17.13
 ```
+
+## Kibana Installation
+
+Install the Kibana package:
+
+> apt-get install kibana=7.17.13
+
+After this completes, add the Elasticsearch certificates to the necessary folders:
+
+> mkdir /etc/kibana/certs/ca -p
+> cp -R /etc/elasticsearch/certs/ca/ /etc/kibana/certs/
+> cp /etc/elasticsearch/certs/elasticsearch.key /etc/kibana/certs/kibana.key
+> cp /etc/elasticsearch/certs/elasticsearch.crt /etc/kibana/certs/kibana.crt
+> chown -R kibana:kibana /etc/kibana/
+> chmod -R 500 /etc/kibana/certs
+> chmod 440 /etc/kibana/certs/ca/ca.* /etc/kibana/certs/kibana.*
+
+Download the Kibana config file:
+> curl -so /etc/kibana/kibana.yml https://packages.wazuh.com/4.5/tpl/elastic-basic/kibana_all_in_one.yml
+	4. Edit the kibana.yml to include the Elastic user password as we did with Filebeat:
+	Nano /etc/kibana/kibana.yml
+	
+Edit the following field:
+>elasticsearch.password: <elasticsearch_password>
+	
+Create an additional data directory for kibana:
+> mkdir /usr/share/kibana/data
+> chown -R kibana:kibana /usr/share/kibana
+	
+Install the Wazuh kibana plugin. This must be done through the Kibana directory as follows:
+> cd /usr/share/kibana
+> sudo -u kibana /usr/share/kibana/bin/kibana-plugin install https://packages.wazuh.com/4.x/ui/kibana/wazuh_kibana-4.5.3_7.17.13-1.zip	
+
+Link Kibana's socket to port 443:
+> setcap 'cap_net_bind_service=+ep' /usr/share/kibana/node/bin/node
+	
+Enable & Start Kibana:
+>systemctl daemon-reload
+>systemctl enable kibana
+>systemctl start kibana
+
+Next you can test access through a web interface:
+> URL: https://<wazuh_server_ip>
+	user: elastic
+	password: <PASSWORD_elastic>
+	
+The Wazuh server IP will be the same as the IP address of your Ubuntu server.
+
