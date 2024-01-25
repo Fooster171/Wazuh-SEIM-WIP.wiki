@@ -217,3 +217,47 @@ Oct 19 17:11:34 Wazuh env[49429]: Completed.
 Oct 19 17:11:34 Wazuh systemd[1]: Started Wazuh manager.
 
 ```
+
+
+## Install Filebeat
+1.  Install Filebeat package:
+
+>apt-get install filebeat=7.17.13
+
+ Download Filebeat config file used to forward wazuh alerts to Elasticsearch:
+
+>curl -so /etc/filebeat/filebeat.yml https://packages.wazuh.com/4.5/tpl/elastic-basic/filebeat_all_in_one.yml
+
+Next, download the alerts template for Elasticsearch and add permissions:
+> curl -so /etc/filebeat/wazuh-template.json https://raw.githubusercontent.com/wazuh/wazuh/4.5/extensions/elasticsearch/7.x/wazuh-template.json
+> 
+> chmod go+r /etc/filebeat/wazuh-template.json
+
+Download the Wazuh module for Filebeat:
+> curl -s https://packages.wazuh.com/4.x/filebeat/wazuh-filebeat-0.2.tar.gz | tar -xvz -C /usr/share/filebeat/module
+
+ Next edit the filebeat.yml file to include the Elastic user password that was created during a previous step.
+
+> Nano /etc/filebeat/filebeat.yml
+
+Edit the following field in the text editor:
+> output.elasticsearch.password: <elasticsearch_password>
+
+Now copy the certs into the /etc/filebeat/certs folder:
+> cp -r /etc/elasticsearch/certs/ca/ /etc/filebeat/certs/
+> cp /etc/elasticsearch/certs/elasticsearch.crt /etc/filebeat/certs/filebeat.crt
+> cp /etc/elasticsearch/certs/elasticsearch.key /etc/filebeat/certs/filebeat.key
+	
+Start the Filebeat service:
+> systemctl daemon-reload
+> systemctl enable filebeat
+> systemctl start filebeat
+	
+You can test that filebeat is running using this command:
+> Filebeat test output
+
+Sample output:
+
+```
+elasticsearch: https://127.0.0.1:9200...  parse url... OK  connection...    parse host... OK    dns lookup... OK    addresses: 127.0.0.1    dial up... OK  TLS...    security: server's certificate chain verification is enabled    handshake... OK    TLS version: TLSv1.3    dial up... OK  talk to server... OK  version: 7.17.13
+```
