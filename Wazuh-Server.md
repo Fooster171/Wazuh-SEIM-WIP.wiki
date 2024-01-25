@@ -123,3 +123,97 @@ PASSWORD elastic = dUHraQfJS04dEJU7wRG9
 > curl -XGET [[https://localhost:9200](https://localhost:9200)](https://localhost:9200](https:/localhost:9200)) -u elastic:<elastic_password> -k
 
 > curl -XGET [[https://localhost:9200](https://localhost:9200)](https://localhost:9200](https:/localhost:9200)) -u elastic:dUHraQfJS04dEJU7wRG9 -k
+
+## Install Wazuh Server
+
+Install GPG key:
+
+> curl -s https://packages.wazuh.com/key/GPG-KEY-WAZUH | gpg --no-default-keyring --keyring gnupg-ring:/usr/share/keyrings/wazuh.gpg --import && chmod 644 /usr/share/keyrings/wazuh.gpg
+
+Add the repository:
+
+> echo "deb [signed-by=/usr/share/keyrings/wazuh.gpg] https://packages.wazuh.com/4.x/apt/ stable main" | tee -a /etc/apt/sources.list.d/wazuh.list
+
+Update packages:
+
+> Apt-get update
+
+ Install Wazuh Manager:
+
+> apt-get install wazuh-manager
+
+Start & Enabled the Wazuh Manager service:
+
+> systemctl daemon-reload
+> systemctl enable wazuh-manager
+> systemctl start wazuh-manager
+
+1.  Run the following command to ensure everything is working:
+
+> Systemctl status wazuh-manager
+
+Sample output:
+
+```
+
+wazuh-manager.service - Wazuh manager
+
+Loaded: loaded (/lib/systemd/system/wazuh-manager.service; enabled; vendor preset: enabled)
+
+Active: active (running) since Thu 2023-10-19 17:11:34 UTC; 31s ago
+
+Process: 49429 ExecStart=/usr/bin/env /var/ossec/bin/wazuh-control start (code=exited, status=0/SUCCESS)
+
+Tasks: 136 (limit: 4416)
+
+Memory: 620.3M
+
+CPU: 1min 33.958s
+
+CGroup: /system.slice/wazuh-manager.service
+
+├─49485 /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh-apid.py
+
+├─49524 /var/ossec/bin/wazuh-authd
+
+├─49540 /var/ossec/bin/wazuh-db
+
+├─49564 /var/ossec/bin/wazuh-execd
+
+├─49578 /var/ossec/bin/wazuh-analysisd
+
+├─49587 /var/ossec/bin/wazuh-syscheckd
+
+├─49604 /var/ossec/bin/wazuh-remoted
+
+├─49637 /var/ossec/bin/wazuh-logcollector
+
+├─49655 /var/ossec/bin/wazuh-monitord
+
+├─49677 /var/ossec/bin/wazuh-modulesd
+
+├─50110 /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh-apid.py
+
+└─50113 /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh-apid.py
+
+Oct 19 17:11:25 Wazuh env[49429]: Started wazuh-db...
+
+Oct 19 17:11:26 Wazuh env[49429]: Started wazuh-execd...
+
+Oct 19 17:11:26 Wazuh env[49429]: Started wazuh-analysisd...
+
+Oct 19 17:11:27 Wazuh env[49429]: Started wazuh-syscheckd...
+
+Oct 19 17:11:29 Wazuh env[49429]: Started wazuh-remoted...
+
+Oct 19 17:11:30 Wazuh env[49429]: Started wazuh-logcollector...
+
+Oct 19 17:11:31 Wazuh env[49429]: Started wazuh-monitord...
+
+Oct 19 17:11:32 Wazuh env[49429]: Started wazuh-modulesd...
+
+Oct 19 17:11:34 Wazuh env[49429]: Completed.
+
+Oct 19 17:11:34 Wazuh systemd[1]: Started Wazuh manager.
+
+```
